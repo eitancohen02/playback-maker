@@ -9,7 +9,7 @@ import java.io.File
 
 /** Saves finished files to `Music/Playback Maker` where music players and file managers see them. */
 object MediaSaver {
-    private val folder = "${Environment.DIRECTORY_MUSIC}/Playback Maker"
+    val folder = "${Environment.DIRECTORY_MUSIC}/Playback Maker"
 
     fun save(context: Context, file: File, displayName: String, mimeType: String): Uri {
         val resolver = context.contentResolver

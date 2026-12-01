@@ -29,8 +29,8 @@ android {
         applicationId = "io.github.eitancohen02.playbackmaker"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.2.0"
+        versionCode = 2
+        versionName = "0.3.0"
         ndk {
             // youtubedl-android ships Python/ffmpeg for every ABI; phones are arm64 (v7a added for releases later).
             abiFilters += listOf("arm64-v8a")

@@ -11,6 +11,7 @@ Turns a YouTube link into a high-quality **no-vocal playback** (instrumental).
 | Download best audio stream | [yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 | Remove vocals | [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) running **BS-RoFormer** (top-ranked open vocal-separation model) |
 | Decode / encode | ffmpeg (system one, or auto-downloaded static build) |
+| Change key (transpose) | ffmpeg's [Rubber Band](https://breakfastquay.com/rubberband/) filter: pitch moves, tempo stays |
 
 ## Download for Windows (no install needed)
 1. Download `PlaybackMaker-windows.zip` from the GitHub **Releases** page and unzip it.
@@ -30,6 +31,8 @@ Turns a YouTube link into a high-quality **no-vocal playback** (instrumental).
    - The phone uses the fast MDX-Net model (the desktop `-q fast` preset): good results, a bit less clean than
      the desktop `balanced`/`best` presets. Expect about 1.5-2x the song's length (e.g. ~10 min for a 6-min song on a Galaxy A56).
    - Android 10 or newer, 64-bit phone; 6 GB+ RAM recommended.
+3. **Change key:** set *Key* (-6 to +6 semitones) before making a playback, or open the **Library** tab, tap the
+   menu next to any saved playback and choose *Change key…* (takes seconds, no vocal removal needed).
 
 ## Setup (running from source)
 ```bash
@@ -44,9 +47,16 @@ uv run playback.py URL -q fast              # quickest (MDX-Net); -q best = slow
 uv run playback.py URL -f flac               # lossless output (wav | flac | mp3)
 uv run playback.py URL --keep-vocals         # also save the isolated vocals
 uv run playback.py URL -o ~/Music/playbacks  # custom output folder
+uv run playback.py URL -t -2                 # also save a copy 2 semitones lower ("... (Playback) (-2).mp3")
+uv run playback.py URL -t 3 --no-original    # only the transposed copy
+uv run playback.py "output/Song (Playback).mp3" -t 1   # transpose a playback you already made
 uv run playback.py --list-models             # other models (e.g. Demucs, MDX, karaoke models)
 ```
-Results go to `./output/<title> (Playback).mp3`. Run `uv run playback.py` with no arguments to open the window instead.
+Results go to `./output/<title> (Playback).mp3`. Run `uv run playback.py` with no arguments to open the window instead
+(its **Library** tab lists your playbacks and can save any of them in another key).
+
+Transposing an already-transposed file (e.g. `(-2)` by +1) re-makes it from the original-key file when it's next
+to it, so quality doesn't drop with each change; the name always shows the key relative to the original (`(-1)`).
 
 The model (~600 MB) is downloaded on first run. On CPU a 4-minute song takes a few minutes;
 with an NVIDIA GPU, swap `audio-separator[cpu]` for `audio-separator[gpu]` in `pyproject.toml` for a large speed-up.
